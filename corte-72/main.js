@@ -8,7 +8,9 @@ const CONFIG = {
   whatsapp: '',
   whatsappText: 'Olá, tenho casamentos por editar e quero saber mais sobre a Corte 72.',
   // Fim da oferta de lançamento (hora de Lisboa).
-  offerEnd: '2027-03-31T23:59:59+01:00'
+  offerEnd: '2027-03-31T23:59:59+01:00',
+  // ID do Meta Pixel (só números). Só carrega depois de a pessoa aceitar os cookies.
+  metaPixelId: ''
 };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -187,6 +189,34 @@ document.querySelectorAll('[data-pack]').forEach((btn) => {
       button.disabled = false;
     }
   });
+})();
+
+/* Cookies: nada de medição antes de a pessoa escolher. O Meta Pixel só carrega com "Aceitar". */
+(function cookies() {
+  const KEY = 'corte72-cookies';
+  const box = document.querySelector('[data-cookies]');
+  if (!box) return;
+  const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const save = (v) => { try { localStorage.setItem(KEY, v); } catch (e) { /* sem armazenamento: pergunta outra vez na próxima visita */ } };
+  function loadPixel() {
+    if (!CONFIG.metaPixelId || window.fbq) return;
+    /* eslint-disable */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    window.fbq('init', CONFIG.metaPixelId);
+    window.fbq('track', 'PageView');
+  }
+  function choose(v) {
+    save(v);
+    box.hidden = true;
+    if (v === 'aceite') loadPixel();
+  }
+  box.querySelector('[data-cookies-accept]').addEventListener('click', () => choose('aceite'));
+  box.querySelector('[data-cookies-reject]').addEventListener('click', () => choose('recusado'));
+  document.querySelectorAll('[data-cookies-open]').forEach((b) => b.addEventListener('click', () => { box.hidden = false; box.querySelector('[data-cookies-accept]').focus(); }));
+  const choice = read();
+  if (choice === 'aceite') loadPixel();
+  else if (choice !== 'recusado') box.hidden = false;
 })();
 
 /* Ano no rodapé. */
