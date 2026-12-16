@@ -6,41 +6,32 @@
 <title>Corte 72 | Edição de casamentos para profissionais, em 72 horas</title>
 <meta name="description" content="Editamos filmes de casamento em marca branca para videógrafos, fotógrafos e casas de fotografia. Filme pronto em 72 horas, com preços fechados.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F5F5F2">
+<meta name="theme-color" content="#1C1F24">
 <meta property="og:title" content="Corte 72 | Recebe o filme em 72 horas">
 <meta property="og:description" content="Edição de casamentos em marca branca para profissionais. Tu filmas, nós editamos, tu entregas com a tua marca.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='11' width='12' height='10' rx='2' fill='%2315171C'/%3E%3Crect x='18' y='11' width='12' height='10' rx='2' fill='%23F2A33A'/%3E%3Crect x='15.25' y='5' width='1.5' height='22' fill='%2315171C'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="img/og.png">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
+<link rel="preload" href="fonts/rhd-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rht.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <!-- Meta Pixel: colar aqui o código base do pixel quando a conta estiver criada. -->
 </head>
 <body>
 
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
 
-<div class="topbar">
-  <p class="wrap topbar__row">
-    <span>Oferta de lançamento: 50% na tua primeira edição até 31 de março. Vagas limitadas.</span>
-    <a href="#oferta">Ver a oferta</a>
-  </p>
-</div>
-
-<header class="header">
+<header class="header" data-header>
   <div class="wrap header__row">
-    <a class="logo" href="#topo" aria-label="Corte 72, voltar ao topo">
-      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="2" y="11" width="12" height="10" rx="2" fill="currentColor"/>
-        <rect x="18" y="11" width="12" height="10" rx="2" fill="#F2A33A"/>
-        <rect x="15.25" y="5" width="1.5" height="22" fill="currentColor"/>
-      </svg>
-      <span class="logo__word">Corte<b>72</b></span>
+    <a class="header__logo" href="#topo" aria-label="Corte 72, voltar ao topo">
+      <img src="img/logo-escuro.svg" alt="" width="176" height="40">
     </a>
-    <nav class="nav" aria-label="Principal">
-      <a href="#como-funciona">Como funciona</a>
+    <nav class="header__nav" aria-label="Principal">
       <a href="#precos">Preços</a>
-      <a href="#perguntas">Perguntas</a>
+      <a class="btn btn--accent btn--sm" href="#pedido">1.ª edição a 50%</a>
     </nav>
-    <a class="btn btn--accent btn--sm" href="#pedido">Quero 50% na 1.ª edição</a>
   </div>
 </header>
 
@@ -48,82 +39,103 @@
 
   <!-- TOPO -->
   <section class="hero" id="topo">
-    <div class="wrap">
-      <div class="hero__text">
-        <h1 class="hero__title">Casamentos por editar? <br class="br-lg">Recebe o filme em 72&nbsp;horas.</h1>
-        <div class="hero__sub">
-          <p class="hero__lead">Editamos filmes de casamento para videógrafos, fotógrafos e casas de fotografia. Tu filmas, nós editamos, e tu entregas aos noivos com a tua marca.</p>
-          <div class="hero__actions">
-            <a class="btn btn--accent" href="#pedido">Quero 50% na 1.ª edição</a>
-            <a class="btn btn--ghost" href="#precos">Ver preços</a>
-          </div>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__title">Casamentos por editar? Recebe o filme em 72&nbsp;horas.</h1>
+        <p class="hero__lead">Editamos filmes de casamento para videógrafos, fotógrafos e casas de fotografia. Tu filmas, nós editamos e tu entregas aos noivos com a tua marca.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="#pedido">Quero a 1.ª edição a 50%</a>
+          <a class="btn btn--line" href="#precos">Ver preços</a>
         </div>
+        <ul class="hero__facts">
+          <li><span><strong>25 anos</strong> a filmar e editar casamentos</span></li>
+          <li><span><strong>Marca branca</strong>, nunca falamos com os noivos</span></li>
+          <li><span><strong>Preço fechado</strong> por pack</span></li>
+        </ul>
       </div>
 
-      <figure class="bay" aria-label="Timeline de edição de um filme de casamento, das 0 às 72 horas">
-        <div class="bay__bar">
-          <span class="bay__name">Filme completo</span>
-          <span class="bay__tc" data-tc aria-hidden="true">00:00:00:00</span>
+      <figure class="suite" data-suite aria-label="Sala de edição: o filme de um casamento montado na timeline, das 0 às 72 horas, até ficar entregue">
+        <div class="suite__bar">
+          <span class="suite__title">Casamento de 14 de junho</span>
+          <span class="suite__meta">Filme completo, 21 min</span>
         </div>
-        <div class="bay__grid">
-          <div class="bay__ruler" aria-hidden="true">
+        <div class="suite__monitor" data-monitor>
+          <div class="monitor__clock">
+            <span class="monitor__label" data-clock-label>Entrega em</span>
+            <strong class="monitor__time" data-clock>72:00:00</strong>
+          </div>
+          <div class="monitor__done" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Entregue
+          </div>
+          <span class="monitor__scene" data-scene>Preparativos</span>
+          <span class="monitor__tc" data-tc>00:00:00:00</span>
+        </div>
+        <div class="suite__timeline" data-timeline>
+          <div class="ruler" aria-hidden="true">
             <span style="--x:0">0 h</span><span style="--x:16.666">12 h</span><span style="--x:33.333">24 h</span><span style="--x:50">36 h</span><span style="--x:66.666">48 h</span><span style="--x:83.333">60 h</span><span style="--x:100">72 h</span>
           </div>
-
-          <div class="track">
-            <span class="track__id">V2</span>
+          <div class="track"><span class="track__id">V2</span>
             <div class="track__lane">
-              <span class="clip clip--cer clip--sm" style="--x:8;--w:9">Drone</span>
-              <span class="clip clip--cer clip--sm" style="--x:50;--w:9">Drone</span>
+              <span class="clip clip--thin" style="--x:9;--w:10">Drone</span>
+              <span class="clip clip--thin" style="--x:51;--w:9">Drone</span>
             </div>
           </div>
-          <div class="track">
-            <span class="track__id">V1</span>
+          <div class="track"><span class="track__id">V1</span>
             <div class="track__lane">
-              <span class="clip clip--vio clip--sm" style="--x:0;--w:14">Preparativos</span>
-              <span class="clip clip--agu" style="--x:14;--w:20">Cerimónia</span>
-              <span class="clip clip--ros clip--sm" style="--x:34;--w:14">Sessão dos noivos</span>
-              <span class="clip clip--vio clip--sm" style="--x:48;--w:9">Entrada</span>
-              <span class="clip clip--man clip--sm" style="--x:57;--w:6">Bolo</span>
-              <span class="clip clip--ros clip--sm" style="--x:63;--w:12">Primeira dança</span>
-              <span class="clip clip--agu" style="--x:75;--w:21">Festa</span>
+              <span class="clip" data-scene-name="Preparativos" style="--x:0;--w:14">Preparativos</span>
+              <span class="clip" data-scene-name="Cerimónia" style="--x:14.4;--w:19.6">Cerimónia</span>
+              <span class="clip" data-scene-name="Sessão dos noivos" style="--x:34.4;--w:13.6">Sessão dos noivos</span>
+              <span class="clip" data-scene-name="Entrada na sala" style="--x:48.4;--w:8.6">Entrada</span>
+              <span class="clip" data-scene-name="Bolo" style="--x:57.4;--w:5.6">Bolo</span>
+              <span class="clip" data-scene-name="Primeira dança" style="--x:63.4;--w:11.6">Primeira dança</span>
+              <span class="clip" data-scene-name="Festa" style="--x:75.4;--w:24.6">Festa</span>
             </div>
           </div>
-          <div class="track track--audio">
-            <span class="track__id">A1</span>
+          <div class="track track--audio"><span class="track__id">A1</span>
             <div class="track__lane">
-              <span class="clip clip--for clip--sm" style="--x:16;--w:14">Votos</span>
-              <span class="clip clip--for clip--sm" style="--x:49;--w:9">Discursos</span>
+              <span class="clip clip--audio" style="--x:16;--w:14">Votos</span>
+              <span class="clip clip--audio" style="--x:49;--w:9">Discursos</span>
             </div>
           </div>
-          <div class="track track--audio">
-            <span class="track__id">A2</span>
+          <div class="track track--audio"><span class="track__id">A2</span>
             <div class="track__lane">
-              <span class="clip clip--for clip--soft" style="--x:0;--w:46">Música</span>
-              <span class="clip clip--for clip--soft" style="--x:46;--w:50">Música</span>
+              <span class="clip clip--audio clip--music" style="--x:0;--w:47.5">Música</span>
+              <span class="clip clip--audio clip--music" style="--x:48;--w:52">Música</span>
             </div>
           </div>
-
-          <div class="playhead" aria-hidden="true"><span></span></div>
-          <div class="delivered" aria-hidden="true">Entregue</div>
+          <div class="playhead" data-playhead aria-hidden="true"></div>
         </div>
-        <figcaption class="bay__cap">Do material bruto ao filme pronto: 72 horas no pack Essencial.</figcaption>
       </figure>
+    </div>
+  </section>
 
-      <ul class="hero__facts">
-        <li><strong>Mais de 25 anos</strong> a filmar e editar casamentos</li>
-        <li><strong>Marca branca:</strong> nunca falamos com os noivos</li>
-        <li><strong>Preços fechados</strong> por pack, publicados aqui</li>
-      </ul>
+  <!-- OFERTA -->
+  <section class="offer" id="oferta" aria-labelledby="oferta-titulo">
+    <div class="wrap offer__row">
+      <div class="offer__text">
+        <h2 id="oferta-titulo" class="offer__title">A tua primeira edição Essencial por 125&nbsp;€, em vez de 250&nbsp;€.</h2>
+        <p>Oferta de lançamento, uma vez por cliente, até 31 de março de 2027. Vagas limitadas.</p>
+      </div>
+      <div class="offer__side">
+        <p class="offer__days" data-days hidden></p>
+        <a class="btn btn--ink" href="#pedido" data-pack="Essencial (oferta de lançamento)">Quero a minha edição a 50%</a>
+      </div>
     </div>
   </section>
 
   <!-- DINHEIRO PARADO -->
-  <section class="money" id="dinheiro">
+  <section class="section section--paper money" id="dinheiro">
     <div class="wrap money__grid">
       <div class="money__text">
-        <h2>Cada casamento por entregar é dinheiro que ainda não recebeste.</h2>
-        <p>Filmaste 20 casamentos e ainda não entregaste nenhum? São 20 pagamentos à tua espera. Quanto mais cedo entregas, mais cedo tens esse dinheiro na mão.</p>
+        <h2 class="h2">Cada casamento por entregar é dinheiro que ainda não recebeste.</h2>
+        <p class="lead">Filmaste 20 casamentos e ainda não entregaste nenhum? São 20 pagamentos à tua espera. Quanto mais cedo entregas, mais cedo tens esse dinheiro na mão.</p>
+        <ul class="money__list">
+          <li>Os noivos perguntam pelo filme todas as semanas.</li>
+          <li>Cada mês de atraso custa recomendações.</li>
+          <li>Não dá para preparar a próxima época e editar a anterior ao mesmo tempo.</li>
+        </ul>
       </div>
       <form class="calc" aria-labelledby="calc-title" onsubmit="return false">
         <h3 id="calc-title" class="calc__title">Quanto tens parado?</h3>
@@ -132,6 +144,7 @@
           <output for="calc-n" data-out="n">20</output>
           <input id="calc-n" type="range" min="1" max="60" step="1" value="20">
         </div>
+        <div class="calc__pile" data-pile aria-hidden="true"></div>
         <div class="calc__field">
           <label for="calc-v">Quanto recebes na entrega de cada um</label>
           <output for="calc-v" data-out="v">500 €</output>
@@ -142,46 +155,71 @@
           <strong data-total>10.000 €</strong>
           <span>parados, à espera de um filme entregue.</span>
         </p>
-        <a class="btn btn--accent btn--block" href="#pedido">Desbloquear este dinheiro</a>
+        <a class="btn btn--ink btn--block" href="#pedido">Quero desbloquear este dinheiro</a>
       </form>
     </div>
   </section>
 
-  <!-- O PROBLEMA -->
-  <section class="section problem">
+  <!-- BONS, RÁPIDOS E TEUS -->
+  <section class="section section--white pillars" aria-labelledby="pilares-titulo">
     <div class="wrap">
-      <h2 class="h2">A época acabou e a fila de edições continua.</h2>
-      <ul class="problem__list">
-        <li>Os noivos perguntam pelo filme todas as semanas.</li>
-        <li>Cada mês de atraso custa recomendações.</li>
-        <li>Não dá para preparar a próxima época e editar a anterior ao mesmo tempo.</li>
-      </ul>
+      <h2 id="pilares-titulo" class="h2 pillars__title">Bons e rápidos. E sempre com a tua marca.</h2>
+      <div class="pillars__rows">
+        <div class="pillar">
+          <p class="pillar__word" aria-hidden="true">Rápidos.</p>
+          <div class="pillar__text">
+            <h3>Datas fechadas desde o primeiro dia</h3>
+            <p>O Essencial fica pronto em 72 horas. Os outros packs, em 4 ou 5 dias úteis. Cada filme tem uma data de entrega marcada à partida e, se falharmos o prazo, tens 20% de desconto nessa edição.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <p class="pillar__word" aria-hidden="true">Bons.</p>
+          <div class="pillar__text">
+            <h3>25 anos de casamentos em cada corte</h3>
+            <p>Escolhemos os melhores planos, tratamos a cor e o som e montamos o dia com ritmo, dos preparativos à última música da festa. Editamos muitos casamentos por época, e cada filme leva o mesmo cuidado.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <p class="pillar__word" aria-hidden="true">Teus.</p>
+          <div class="pillar__text">
+            <h3>Os noivos nunca sabem que existimos</h3>
+            <p>Trabalhamos em marca branca. Nunca falamos com os noivos, não publicamos nada sem a tua autorização e o nosso nome não aparece no filme. O material é apagado 30 dias depois da entrega.</p>
+          </div>
+          <div class="file" aria-label="Exemplo de um filme entregue">
+            <div class="file__thumb"><span class="file__dur">21:34</span></div>
+            <div class="file__info">
+              <p class="file__name">casamento-14-junho_filme.mp4</p>
+              <ul class="file__meta">
+                <li>1080p, 2,4 GB</li>
+                <li>Créditos finais com o teu logótipo</li>
+                <li>Link de download válido 30 dias</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- COMO FUNCIONA -->
-  <section class="section how" id="como-funciona">
+  <section class="section section--dark how" id="como-funciona" aria-labelledby="como-titulo">
     <div class="wrap">
-      <h2 class="h2">Como funciona</h2>
+      <h2 id="como-titulo" class="h2">Como funciona</h2>
       <ol class="steps">
-        <li class="step step--a">
-          <span class="step__bar" aria-hidden="true"></span>
-          <span class="step__n">1</span>
+        <li class="step" style="--w:20">
+          <span class="step__clip"><span>1</span></span>
           <p>Escolhes o pack e marcas a data de início.</p>
         </li>
-        <li class="step step--b">
-          <span class="step__bar" aria-hidden="true"></span>
-          <span class="step__n">2</span>
+        <li class="step" style="--w:22">
+          <span class="step__clip"><span>2</span></span>
           <p>Envias o material por link ou em disco, com o briefing preenchido.</p>
         </li>
-        <li class="step step--c">
-          <span class="step__bar" aria-hidden="true"><em>72 horas</em></span>
-          <span class="step__n">3</span>
-          <p>Editamos o filme.</p>
+        <li class="step step--edit" style="--w:36">
+          <span class="step__clip"><span>3</span><em>72 horas</em></span>
+          <p>Editamos o filme: planos, cor, som e música.</p>
         </li>
-        <li class="step step--d">
-          <span class="step__bar" aria-hidden="true"></span>
-          <span class="step__n">4</span>
+        <li class="step" style="--w:22">
+          <span class="step__clip"><span>4</span></span>
           <p>Recebes o filme pronto a entregar, com a tua marca.</p>
         </li>
       </ol>
@@ -190,14 +228,14 @@
   </section>
 
   <!-- VOLUME -->
-  <section class="section volume">
+  <section class="section section--paper volume" aria-labelledby="volume-titulo">
     <div class="wrap volume__grid">
       <div>
-        <h2 class="h2">10, 20 ou 30 casamentos por entregar? Despachamos a fila toda.</h2>
+        <h2 id="volume-titulo" class="h2">10, 20 ou 30 casamentos por entregar? Despachamos a fila toda.</h2>
         <p class="lead">Fazemos-te um plano de entregas com uma data fechada para cada filme. O dinheiro começa a entrar logo com os primeiros.</p>
         <a class="btn btn--ink" href="#pedido">Pedir um plano de entregas</a>
       </div>
-      <div class="plan" role="img" aria-label="Exemplo de plano de entregas com filmes entregues, em edição e com data marcada">
+      <div class="plan" role="img" aria-label="Exemplo de plano de entregas: três filmes entregues, um em edição e dois com data marcada">
         <div class="plan__head"><span>Plano de entregas</span><span>Exemplo</span></div>
         <ol class="plan__rows">
           <li><span>Casamento de maio</span><span class="tag tag--done">Entregue</span></li>
@@ -212,11 +250,11 @@
   </section>
 
   <!-- EXEMPLOS -->
-  <section class="section work" id="exemplos">
+  <section class="section section--dark work" id="exemplos" aria-labelledby="exemplos-titulo">
     <div class="wrap">
-      <h2 class="h2">O nosso trabalho</h2>
+      <h2 id="exemplos-titulo" class="h2">O nosso trabalho</h2>
       <div class="work__grid">
-        <!-- Substituir cada .frame por <video src="..." poster="..." controls playsinline></video> -->
+        <!-- Substituir cada .frame__screen por <video src="..." poster="..." controls playsinline></video> -->
         <figure class="frame frame--big">
           <div class="frame__screen"><span class="frame__play" aria-hidden="true"></span><span class="frame__soon">Excerto em breve</span></div>
           <figcaption>Filme completo</figcaption>
@@ -234,18 +272,19 @@
   </section>
 
   <!-- PREÇOS -->
-  <section class="section prices" id="precos">
+  <section class="section section--white prices" id="precos" aria-labelledby="precos-titulo">
     <div class="wrap">
       <div class="prices__head">
-        <h2 class="h2">Preços fechados, sem surpresas no fim.</h2>
+        <h2 id="precos-titulo" class="h2">Preços fechados, sem surpresas no fim.</h2>
         <p class="muted">Todos os preços são sem IVA.</p>
       </div>
 
       <div class="packs">
-        <article class="pack" style="--c:var(--vio)">
+        <article class="pack" style="--c:var(--agua)">
           <h3 class="pack__name">Essencial</h3>
           <p class="pack__for">Casamentos filmados com 1 câmara.</p>
-          <p class="pack__price">250 €</p>
+          <p class="pack__price">250&nbsp;€</p>
+          <p class="pack__promo">1.ª edição a 125&nbsp;€ até 31 de março</p>
           <p class="pack__time">Pronto em 72 horas</p>
           <ul class="pack__list">
             <li>1 câmara, até 6 h de material</li>
@@ -253,13 +292,13 @@
             <li>Filme completo de 15 a 25 min, em 1080p</li>
             <li>Corrigimos erros nossos</li>
           </ul>
-          <a class="btn btn--ink btn--block" href="#pedido" data-pack="Essencial">Escolher este pack</a>
+          <a class="btn btn--accent btn--block" href="#pedido" data-pack="Essencial (oferta de lançamento)">Quero a 1.ª edição a 50%</a>
         </article>
 
-        <article class="pack" style="--c:var(--agu)">
+        <article class="pack" style="--c:var(--violeta)">
           <h3 class="pack__name">Multicâmara</h3>
           <p class="pack__for">2 câmaras, drone e som externo.</p>
-          <p class="pack__price">395 €</p>
+          <p class="pack__price">395&nbsp;€</p>
           <p class="pack__time">Pronto em até 4 dias úteis</p>
           <ul class="pack__list">
             <li>Até 2 câmaras e drone, até 10 h de material</li>
@@ -270,11 +309,11 @@
           <a class="btn btn--ink btn--block" href="#pedido" data-pack="Multicâmara">Escolher este pack</a>
         </article>
 
-        <article class="pack pack--rec" style="--c:var(--man)">
+        <article class="pack pack--rec" style="--c:var(--laranja)">
           <p class="pack__badge">Recomendado</p>
           <h3 class="pack__name">Completo</h3>
           <p class="pack__for">Filme, highlights e trailer.</p>
-          <p class="pack__price">595 €</p>
+          <p class="pack__price">595&nbsp;€</p>
           <p class="pack__time">Pronto em até 5 dias úteis</p>
           <ul class="pack__list">
             <li>Tudo o que o Multicâmara inclui</li>
@@ -283,13 +322,13 @@
             <li>Em 1080p ou 4K</li>
             <li>1 ronda de ajustes por vídeo</li>
           </ul>
-          <a class="btn btn--accent btn--block" href="#pedido" data-pack="Completo">Escolher este pack</a>
+          <a class="btn btn--ink btn--block" href="#pedido" data-pack="Completo">Escolher este pack</a>
         </article>
 
-        <article class="pack" style="--c:var(--ros)">
+        <article class="pack pack--custom">
           <h3 class="pack__name">À Medida</h3>
           <p class="pack__for">3 ou mais câmaras, o teu estilo.</p>
-          <p class="pack__price"><small>desde</small> 715 €</p>
+          <p class="pack__price"><small>desde</small> 715&nbsp;€</p>
           <p class="pack__time">Prazo combinado contigo</p>
           <ul class="pack__list">
             <li>3 ou mais câmaras, entrevistas, discursos, vários dias</li>
@@ -349,49 +388,31 @@
     </div>
   </section>
 
-  <!-- OFERTA -->
-  <section class="offer" id="oferta">
-    <div class="wrap offer__grid">
-      <div>
-        <h2 class="offer__title">A tua primeira edição Essencial por 125&nbsp;€.</h2>
-        <p class="offer__text">Em vez de <s>250 €</s>. Válido até 31 de março de 2027, uma vez por cliente. Vagas limitadas.</p>
+  <!-- REGRAS E QUEM SOMOS -->
+  <section class="section section--paper rules" aria-labelledby="regras-titulo">
+    <div class="wrap rules__grid">
+      <div class="rules__main">
+        <h2 id="regras-titulo" class="h2">Regras claras desde o início</h2>
+        <dl class="rules__list">
+          <div><dt>Prazo</dt><dd>Começa a contar na data de início marcada, com o material entregue e o briefing preenchido.</dd></div>
+          <div><dt>Ajustes</dt><dd>No Essencial corrigimos erros nossos: um nome mal escrito, um plano tremido que podia ter sido evitado, uma falha de som. Nos outros packs tens uma ronda de ajustes.</dd></div>
+          <div><dt>Música</dt><dd>Usamos a música que nos envias ou escolhemos nós. Depois da entrega não há trocas.</dd></div>
+          <div><dt>Pagamento</dt><dd>O Essencial paga-se na marcação. Nos outros packs pagas 50% na marcação e 50% antes do download final.</dd></div>
+        </dl>
       </div>
-      <a class="btn btn--ink" href="#pedido" data-pack="Essencial (oferta de lançamento)">Quero a minha primeira edição a 50%</a>
-    </div>
-  </section>
-
-  <!-- REGRAS -->
-  <section class="section rules">
-    <div class="wrap">
-      <h2 class="h2">Regras claras desde o início</h2>
-      <dl class="rules__list">
-        <div><dt>Prazo</dt><dd>Começa a contar na data de início marcada, com o material entregue e o briefing preenchido.</dd></div>
-        <div><dt>Ajustes</dt><dd>No Essencial corrigimos erros nossos: um nome mal escrito, um plano tremido que podia ter sido evitado, uma falha de som. Nos outros packs tens uma ronda de ajustes.</dd></div>
-        <div><dt>Música</dt><dd>Usamos a música que nos envias ou escolhemos nós. Depois da entrega não há trocas.</dd></div>
-        <div><dt>Pagamento</dt><dd>O Essencial paga-se na marcação. Nos outros packs pagas 50% na marcação e 50% antes do download final.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- MARCA BRANCA E QUEM SOMOS -->
-  <section class="section about">
-    <div class="wrap about__grid">
-      <div class="about__white">
-        <h2 class="h2">Os noivos são teus.</h2>
-        <p>Nunca falamos com eles e não publicamos nada sem a tua autorização. O filme sai só com a tua marca, e o material é apagado 30 dias depois da entrega.</p>
-      </div>
-      <div class="about__us">
-        <h2 class="h2">Quem somos</h2>
-        <p>Mais de 25 anos a filmar e editar casamentos. Conhecemos o dia de fio a pavio, dos preparativos à última música da festa.</p>
-        <p>Bons e rápidos: editamos muitos casamentos por época, e cada filme leva o mesmo cuidado.</p>
-      </div>
+      <aside class="about" aria-labelledby="nos-titulo">
+        <img class="about__mark" src="img/simbolo.svg" alt="" width="72" height="72">
+        <h2 id="nos-titulo" class="about__title">Quem somos</h2>
+        <p>Editores de casamentos. Há mais de 25 anos a filmar e a editar o dia de fio a pavio, dos preparativos à última música da festa.</p>
+        <p>Não somos uma plataforma de editores ao acaso. Editamos só casamentos, e cada filme leva o mesmo cuidado, do primeiro ao último plano.</p>
+      </aside>
     </div>
   </section>
 
   <!-- PERGUNTAS -->
-  <section class="section faq" id="perguntas">
+  <section class="section section--white faq" id="perguntas" aria-labelledby="faq-titulo">
     <div class="wrap faq__grid">
-      <h2 class="h2">Perguntas frequentes</h2>
+      <h2 id="faq-titulo" class="h2">Perguntas frequentes</h2>
       <div class="faq__list">
         <details>
           <summary>Como envio 300 GB de material?</summary>
@@ -434,11 +455,16 @@
   </section>
 
   <!-- PEDIDO -->
-  <section class="request" id="pedido">
+  <section class="section section--dark request" id="pedido" aria-labelledby="pedido-titulo">
     <div class="wrap request__grid">
       <div class="request__text">
-        <h2 class="h2">Quero a minha primeira edição a 50%</h2>
-        <p>Deixa os teus dados e respondemos num dia útil. Se preferires, fala connosco pelo WhatsApp.</p>
+        <h2 id="pedido-titulo" class="h2">Marca a tua primeira edição a 50%</h2>
+        <p class="lead">Deixa os teus dados e respondemos num dia útil, com a primeira data de início disponível.</p>
+        <ul class="request__points">
+          <li>Essencial a 125&nbsp;€ em vez de 250&nbsp;€</li>
+          <li>Uma vez por cliente, até 31 de março de 2027</li>
+          <li>Vagas limitadas</li>
+        </ul>
       </div>
       <form class="form" data-form novalidate>
         <div class="form__row">
@@ -495,7 +521,7 @@
           <input id="f-rgpd" name="consentimento" type="checkbox" required>
           <label for="f-rgpd">Aceito que a Corte 72 use estes dados para responder a este pedido.</label>
         </div>
-        <button class="btn btn--accent btn--block" type="submit">Quero a minha primeira edição a 50%</button>
+        <button class="btn btn--accent btn--block" type="submit">Enviar pedido</button>
         <p class="form__status" data-status role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -505,16 +531,9 @@
 
 <footer class="footer">
   <div class="wrap footer__row">
-    <a class="logo logo--small" href="#topo" aria-label="Corte 72, voltar ao topo">
-      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="2" y="11" width="12" height="10" rx="2" fill="currentColor"/>
-        <rect x="18" y="11" width="12" height="10" rx="2" fill="#F2A33A"/>
-        <rect x="15.25" y="5" width="1.5" height="22" fill="currentColor"/>
-      </svg>
-      <span class="logo__word">Corte<b>72</b></span>
-    </a>
+    <img class="footer__logo" src="img/logo-escuro.svg" alt="Corte 72" width="150" height="34">
     <p>Edição de casamentos em marca branca para videógrafos, fotógrafos e casas de fotografia.</p>
-    <p class="muted">Preços sem IVA. © <span data-year>2026</span> Corte 72.</p>
+    <p class="footer__small">Preços sem IVA. © <span data-year>2026</span> Corte 72.</p>
   </div>
 </footer>
 

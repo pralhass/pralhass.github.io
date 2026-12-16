@@ -1,4 +1,4 @@
-/* Corte 72 · rascunho de landing page */
+/* Corte 72 · landing page */
 
 // Configuração: preencher antes de lançar.
 const CONFIG = {
@@ -6,36 +6,78 @@ const CONFIG = {
   formEndpoint: '',
   // Número de WhatsApp em formato internacional, sem espaços nem "+" (por exemplo 3519XXXXXXXX).
   whatsapp: '',
-  whatsappText: 'Olá, tenho casamentos por editar e quero saber mais sobre a Corte 72.'
+  whatsappText: 'Olá, tenho casamentos por editar e quero saber mais sobre a Corte 72.',
+  // Fim da oferta de lançamento (hora de Lisboa).
+  offerEnd: '2027-03-31T23:59:59+01:00'
 };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+const pad = (n) => String(n).padStart(2, '0');
 
-/* Timecode do topo: acompanha a cabeça de leitura da timeline. */
-(function timecode() {
-  const el = document.querySelector('[data-tc]');
-  if (!el) return;
-  const target = ((0 * 60 + 21) * 60 + 34) * 25 + 12; // 00:21:34:12 a 25 fps
-  const fmt = (frames) => {
-    const f = frames % 25;
-    const s = Math.floor(frames / 25) % 60;
-    const m = Math.floor(frames / 1500) % 60;
-    const h = Math.floor(frames / 90000);
-    return [h, m, s, f].map((n) => String(n).padStart(2, '0')).join(':');
-  };
-  if (reduceMotion) { el.textContent = fmt(target); return; }
-  const delay = 250;
-  const duration = 3600;
-  const start = performance.now() + delay;
+/* Sala de edição do topo: a cabeça de leitura monta o filme e o relógio conta as 72 horas até à entrega. */
+(function suite() {
+  const root = document.querySelector('[data-suite]');
+  if (!root) return;
+  const playhead = root.querySelector('[data-playhead]');
+  const clock = root.querySelector('[data-clock]');
+  const tc = root.querySelector('[data-tc]');
+  const sceneEl = root.querySelector('[data-scene]');
+  const monitor = root.querySelector('[data-monitor]');
+  const clips = Array.from(root.querySelectorAll('.clip')).map((el) => ({
+    el,
+    x: parseFloat(el.style.getPropertyValue('--x')),
+    w: parseFloat(el.style.getPropertyValue('--w')),
+    scene: el.dataset.sceneName || null
+  }));
+  const scenes = clips.filter((c) => c.scene);
+  // Cor do monitor: a cor do degradê por baixo da cabeça de leitura.
+  const stops = ['#4FC2C0', '#5CADE8', '#9D8CE6', '#DA81C3', '#FA8682', '#F2A33A'];
+  const tintAt = (p) => stops[Math.min(stops.length - 1, Math.floor(p * stops.length))];
+  const filmFrames = ((0 * 60 + 21) * 60 + 34) * 25 + 12; // 00:21:34:12 a 25 fps
+  const fmtTc = (f) => [Math.floor(f / 90000), Math.floor(f / 1500) % 60, Math.floor(f / 25) % 60, f % 25].map(pad).join(':');
+  const fmtClock = (secs) => [Math.floor(secs / 3600), Math.floor(secs / 60) % 60, secs % 60].map(pad).join(':');
+
+  let lastScene = '';
+  function render(p) {
+    playhead.style.setProperty('--p', p);
+    const at = p * 100;
+    clips.forEach((c) => c.el.style.setProperty('--k', clamp((at - c.x) / c.w, 0, 1)));
+    clock.textContent = fmtClock(Math.round((1 - p) * 72 * 3600));
+    tc.textContent = fmtTc(Math.round(filmFrames * p));
+    const current = scenes.filter((c) => at >= c.x).pop() || scenes[0];
+    if (current.scene !== lastScene) { sceneEl.textContent = current.scene; lastScene = current.scene; }
+    monitor.style.setProperty('--tint', tintAt(Math.min(p, 0.999)));
+  }
+
+  if (reduceMotion) { render(1); root.classList.add('is-done'); return; }
+
+  const delay = 500;
+  const duration = 5200;
+  let start = null;
+  render(0);
   function tick(now) {
-    const t = Math.min(Math.max((now - start) / duration, 0), 1);
-    el.textContent = fmt(Math.round(target * t));
-    if (t < 1) requestAnimationFrame(tick);
+    if (start === null) start = now + delay;
+    const p = clamp((now - start) / duration, 0, 1);
+    render(p);
+    if (p < 1) requestAnimationFrame(tick);
+    else setTimeout(() => root.classList.add('is-done'), 250);
   }
   requestAnimationFrame(tick);
 })();
 
-/* Calculadora do dinheiro parado. */
+/* Dias que faltam para o fim da oferta. */
+(function offerDays() {
+  const el = document.querySelector('[data-days]');
+  if (!el) return;
+  const end = new Date(CONFIG.offerEnd).getTime();
+  const days = Math.ceil((end - Date.now()) / 86400000);
+  if (days < 0) return;
+  el.textContent = days === 0 ? 'Último dia' : days === 1 ? 'Falta 1 dia' : 'Faltam ' + days + ' dias';
+  el.hidden = false;
+})();
+
+/* Calculadora do dinheiro parado, com a pilha de casamentos. */
 (function calculator() {
   const n = document.getElementById('calc-n');
   const v = document.getElementById('calc-v');
@@ -43,10 +85,18 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const outN = document.querySelector('[data-out="n"]');
   const outV = document.querySelector('[data-out="v"]');
   const total = document.querySelector('[data-total]');
+  const pile = document.querySelector('[data-pile]');
+  const max = Number(n.max);
+  const cells = [];
+  for (let i = 0; i < max; i++) {
+    const s = document.createElement('span');
+    s.style.backgroundPosition = ((i % 12) / 11) * 100 + '% 0';
+    pile.appendChild(s);
+    cells.push(s);
+  }
   const euros = (x) => x.toLocaleString('de-DE') + ' €'; // separador de milhares com ponto
   function fill(input) {
-    const p = ((input.value - input.min) / (input.max - input.min)) * 100;
-    input.style.setProperty('--p', p + '%');
+    input.style.setProperty('--p', ((input.value - input.min) / (input.max - input.min)) * 100 + '%');
   }
   function update() {
     const count = Number(n.value);
@@ -54,10 +104,27 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     outN.textContent = count;
     outV.textContent = euros(value);
     total.textContent = euros(count * value);
+    cells.forEach((c, i) => c.classList.toggle('on', i < count));
     fill(n); fill(v);
   }
   n.addEventListener('input', update);
   v.addEventListener('input', update);
+  update();
+})();
+
+/* Cabeçalho com fundo depois do topo e barra de progresso da página. */
+(function scroll() {
+  const header = document.querySelector('[data-header]');
+  const bar = document.querySelector('[data-progress]');
+  let ticking = false;
+  function update() {
+    const y = window.scrollY;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (header) header.classList.toggle('is-solid', y > 24);
+    if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? clamp(y / h, 0, 1) : 0) + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 })();
 
@@ -109,11 +176,7 @@ document.querySelectorAll('[data-pack]').forEach((btn) => {
     button.disabled = true;
     status.textContent = 'A enviar o pedido...';
     try {
-      const res = await fetch(CONFIG.formEndpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(formEl)
-      });
+      const res = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(formEl) });
       if (!res.ok) throw new Error(String(res.status));
       formEl.reset();
       status.textContent = 'Pedido enviado. Respondemos num dia útil.';
