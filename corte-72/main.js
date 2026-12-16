@@ -54,18 +54,48 @@ const pad = (n) => String(n).padStart(2, '0');
 
   if (reduceMotion) { render(1); root.classList.add('is-done'); return; }
 
-  const delay = 500;
-  const duration = 5200;
-  let start = null;
-  render(0);
-  function tick(now) {
-    if (start === null) start = now + delay;
-    const p = clamp((now - start) / duration, 0, 1);
-    render(p);
-    if (p < 1) requestAnimationFrame(tick);
-    else setTimeout(() => root.classList.add('is-done'), 250);
+  // Só anima quando a sala de edição está à vista; fica em "Entregue" uns segundos e repete.
+  const DELAY = 400;     // pausa antes de a cabeça de leitura arrancar
+  const DURATION = 5200; // das 72 horas até à entrega
+  const HOLD = 6000;     // tempo em "Entregue" antes de repetir
+  let raf = 0, timers = [], start = null, running = false, holding = false, visible = false;
+  const clearAll = () => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; };
+
+  function reset() {
+    clearAll();
+    running = false; holding = false;
+    root.classList.remove('is-done');
+    render(0);
   }
-  requestAnimationFrame(tick);
+  function tick(now) {
+    if (start === null) start = now + DELAY;
+    const p = clamp((now - start) / DURATION, 0, 1);
+    render(p);
+    if (p < 1) { raf = requestAnimationFrame(tick); return; }
+    running = false; holding = true;
+    timers.push(setTimeout(() => root.classList.add('is-done'), 250));
+    timers.push(setTimeout(() => { reset(); if (visible) play(); }, 250 + HOLD));
+  }
+  function play() {
+    if (running || holding) return;
+    clearAll();
+    root.classList.remove('is-done');
+    running = true; start = null;
+    raf = requestAnimationFrame(tick);
+  }
+
+  render(0);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        visible = e.isIntersecting;
+        if (visible) play();
+        else reset(); // saiu do ecrã: volta ao início, para recomeçar quando voltar a aparecer
+      });
+    }, { threshold: 0.4 }).observe(root);
+  } else {
+    visible = true; play();
+  }
 })();
 
 /* Dias que faltam para o fim da oferta. */
